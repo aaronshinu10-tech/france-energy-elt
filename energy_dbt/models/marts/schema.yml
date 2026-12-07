@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: dim_regions
+    description: "Dimension table of French administrative regions"
+    columns:
+      - name: region_code
+        tests:
+          - unique
+          - not_null
+      - name: region_name
+        tests:
+          - not_null
+
+  - name: fct_energy_metrics
+    description: "Fact table of regional electricity consumption, generation mix, and rolling averages"
+    columns:
+      - name: region_code
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_regions')
+              field: region_code
+      - name: recorded_at
+        tests:
+          - not_null
+      - name: consumption_mw
+        tests:
+          - not_null

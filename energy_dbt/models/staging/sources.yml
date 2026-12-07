@@ -1,0 +1,8 @@
+﻿version: 2
+
+sources:
+  - name: french_energy_source
+    database: energy_dw
+    schema: raw
+    tables:
+      - name: french_energy_raw
